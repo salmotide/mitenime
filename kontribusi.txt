@@ -1,0 +1,3 @@
+Salomo(097) = design akhir, navbar, landingpage.
+chelse(067) = desain awal, landingpage.
+Abidin(069) = landingpage Contact.

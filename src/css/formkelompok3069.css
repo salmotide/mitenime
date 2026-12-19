@@ -1,0 +1,116 @@
+.panelmahasiswa069 {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    width: 300px;
+    max-width: calc(100% - 80px);
+    padding: 24px;
+    box-sizing: border-box;
+
+    background: red;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    color: var(--text);
+    text-align: left;
+    z-index: 10;
+}
+
+.panelmahasiswa069 h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.panelmahasiswa069 form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.panelmahasiswa069 label {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.panelmahasiswa069 input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    color: var(--text);
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.panelmahasiswa069 input:focus {
+    border-color: var(--border-active);
+    background: var(--border-active-bg);
+    box-shadow: var(--border-box);
+}
+
+.panelmahasiswa069 button {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--border-active-bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.panelmahasiswa069 button:hover {
+    background: var(--glass-bg);
+}
+
+.hasilmahasiswa069 {
+    margin-top: 20px;
+    padding: 16px;
+
+    background: var(--glass-bg-active);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    overflow-wrap: anywhere;
+    animation: hasilMasuk 0.3s ease;
+}
+
+.hasilmahasiswa069 h3 {
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.hasilmahasiswa069 p {
+    color: var(--glass-text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@keyframes hasilMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .panelmahasiswa069 {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+
+        width: min(300px, calc(100% - 32px));
+        max-width: none;
+        margin: 20px auto;
+    }
+}

@@ -1,0 +1,246 @@
+/* merubah semuanya */
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+/* scroll */
+html{
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* navbar */
+.navkelompok3 {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    background-color: var(--border);
+    border-radius: 14px;
+}
+
+.nav-iconkelompok3 {
+    position: relative;
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease;
+}
+
+.nav-iconkelompok3 img{
+    width: 21px;
+}
+
+/* Saat kursor menyentuh ikon */
+.nav-iconkelompok3:hover {
+    transform: translateX(-3px)
+    scale(1.2);
+}
+
+.tipskelompok3 {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translate(6px, -50%);
+
+    padding: 7px 12px;
+    border-radius: 8px;
+
+    color: var(--text);
+    font-size: 13px;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.nav-iconkelompok3:hover .tipskelompok3,
+.nav-iconkelompok3:focus-visible .tipskelompok3 {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+}
+
+/* main */
+main{
+    background-color: var(--bg);
+}
+
+
+#galnimkelompok3{
+    min-height: 100svh;
+    width: 100%;
+}
+
+#homekelompok3,
+#aboutkelompok3,
+#contactkelompok3,
+#page067kelompok3{
+    min-height: 100svh;
+    width: 100%;
+    margin-inline: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    display:grid;
+    justify-items: center;
+
+    text-align: center;
+    color: var(--text);
+}
+
+#homekelompok3 {
+    position: relative;
+    isolation: isolate; /*untuk mengubah z-index*/
+    overflow: hidden; /*menjaga barang barang di dalam tidak keluar*/
+}
+
+#homekelompok3::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image: url("../assets/bg.webp");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(4px) brightness(40%);
+    transform: scale(1.03);
+}
+
+#homekelompok3::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: var(--bg);
+    background: var(--liner-bg);
+}
+
+/* icon */
+img.iconkelompok3 {
+    width: 245px;
+    height: 274px;
+    transition: transform 0.4s ease;
+}
+
+img.iconkelompok3:hover{
+        transform: perspective(1000px)
+            rotateX(10deg)
+            scale(1.05);
+}
+
+img.dciconkelompok3 {
+    height: 40%;
+    position: relative;
+    bottom: -20%;
+    transition: transform 0.4s ease;
+}
+
+img.dciconkelompok3:hover{
+        transform: perspective(1000px)
+            rotateY(15deg)
+            rotateX(-10deg)
+            scale(1.05);
+}
+
+/* bar pencarian */
+input {
+    width: 500px;
+    height: 44px;
+    padding: 0 16px;
+
+    white-space: nowrap;
+    overflow: auto;
+
+    color: var(--text);
+    background-color: var(--glass-bg);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+
+    font-size: 14px;
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+input::placeholder {
+    color: var(--glass-text);
+}
+
+input:focus {
+    border-color:var(--border-active);
+    background-color:var(--border-active-bg);
+    box-shadow: var(--border-box);
+}
+
+/* text */
+h1{
+    font-size: 58px;
+    margin-bottom: 30px;
+    position: relative;
+    top: 20px;
+    color: var(--text);
+}
+
+.pkelompok3{
+    width: 80%;
+}
+
+.subtextkelompok3 {
+    position: relative;
+    bottom: 20px;
+    width: 45%;
+}
+
+.listparagraphkelompok3 {
+    position: relative;
+    text-align: left;
+    
+}
+
+.paragraphkelompok3 {
+    color: var(--glass-text);
+    font-size: 16px;
+    line-height: 32px;
+    text-align: left;
+    margin-left: 40px;
+    padding-right: 60px;
+}
