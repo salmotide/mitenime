@@ -1,3 +1,14 @@
+<script type="text/javascript" src="jquery-4.1.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+    $("#aboutkelompok3").load("about.php");
+})
+$(document).ready(function(){
+    $("#contactkelompok3").load("contact.php");
+})
+</script>
+
 <?php
 $placeholder = "Cari Anime apa?"; //text sebelum di input
 $tampilkanMahasiswa = false; //belum muncul dulu
@@ -77,7 +88,7 @@ if ($searchQuery !== '') { //nampung text yang di ketik user
                 battles, and unforgettable adventures.</p>
         </section>
         <section id="aboutkelompok3">
-            <h1>ABOUT MITENIME</h1>
+            <!-- <h1>ABOUT MITENIME</h1>
             <p class="listparagraphkelompok3 pkelompok3">1. Welcome to MITENIME</p>
             <p class="paragraphkelompok3 pkelompok3">Welcome to MITENIME, a place for anime lovers to discover
                 stories,
@@ -109,17 +120,17 @@ if ($searchQuery !== '') { //nampung text yang di ketik user
                 than
                 choosing what to watch; it is about discovering characters, worlds, and experiences that
                 resonate with
-                you. Find your story. Explore your world. Discover anime with MITENIME.</p>
+                you. Find your story. Explore your world. Discover anime with MITENIME.</p> -->
         </section>
         <section id="contactkelompok3">
-            <h1>CONTACT MITENIME</h1>
+            <!-- <h1>CONTACT MITENIME</h1>
             <img src="src/assets/dc.webp" class="dciconkelompok3">
             <p class="paragraphcontactkelompok3 pkelompok3">Have a question, suggestion, or just want to share
                 your
                 thoughts about anime? We'd love to hear from you. Whether you have feedback about our website,
                 recommendations for anime titles, or ideas to make MITENIME better, feel free to reach out.
                 Every
-                message helps us create a better experience for anime fans.</p>
+                message helps us create a better experience for anime fans.</p> -->
         </section>
         <section id="galnimkelompok3" class="container border p-md-5 p-2">
             <h2 style="color: var(--text);">Explore Our Anime Collection</h2>
