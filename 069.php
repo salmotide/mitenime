@@ -1,73 +1,132 @@
 <link rel="stylesheet" href="src/css/formkelompok3069.css">
 
-<script>
-$(document).off(".profile069");
+<?php
 
-$(document).on("submit.profile069", ".formprofile069", function(event069) {
-    event069.preventDefault();
+$nama069 = '';
+$judul069 = '';
+$genre069 = '';
+$status069 = '';
+$alasan069 = '';
+$pesan069 = '';
 
-    var form069 = $(this);
-    var hasil069 = $("<div>").addClass("hasilmahasiswa069");
-    var output069 = form069.closest(".containerprofile069").find("#output2514010069");
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan069'])) {
+    $nama069 = trim($_POST['nama069'] ?? '');
+    $judul069 = trim($_POST['judul069'] ?? '');
+    $genre069 = trim($_POST['genre069'] ?? '');
+    $status069 = trim($_POST['status069'] ?? '');
+    $alasan069 = trim($_POST['alasan069'] ?? '');
 
-    $("<h3>").text("Profil berhasil dikirim").appendTo(hasil069);
-    $("<p>").text("Nama: " + form069.find("#nama069").val()).appendTo(hasil069);
-    $("<p>").text("Bio: " + form069.find("#bio069").val()).appendTo(hasil069);
-    $("<p>").text("Kelamin: " + form069.find("#kelamin069").val()).appendTo(hasil069);
-    $("<p>").text("Nickname: " + form069.find("#nickname069").val()).appendTo(hasil069);
-    $("<p>").text("Anime kesukaan: " + form069.find("#anime069").val()).appendTo(hasil069);
+    if ($nama069 !== '' && $judul069 !== '' && $genre069 !== '') {
+        $pesan069 = 'Rekomendasi anime berhasil disimpan.';
+    } else {
+        $pesan069 = 'Silakan lengkapi semua kolom.';
+    }
+}
+?>
 
-    output069.empty().append(hasil069);
-});
+<style>
+    @media screen and (width <=300px) {
+        .pfp069 {
+            border-radius: 50%;
+        }
+    }
+</style>
 
-$(document).on("click.profile069", ".clear069", function() {
-    $(this).closest(".containerprofile069").find("#output2514010069").empty();
-});
-</script>
+<div class="panelmahasiswa069">
+    <h2>Rekomendasi Anime 069</h2>
+    <p>Bagikan anime yang menurutmu layak ditonton.</p>
+
+    <form action="kelompok3.php?carikelompok3=069" method="POST">
+        <img class="pfp069" src="src/assets/069.webp" alt="069" height="200px" width="200px">
+        <label for="nama069">Nama kamu</label>
+        <input type="text" id="nama069" name="nama069" placeholder="Masukkan nama"
+            value="<?= htmlspecialchars($nama069, ENT_QUOTES, 'UTF-8') ?>" required>
+
+        <label for="judul069">Judul anime pilihan</label>
+        <input type="text" id="judul069" name="judul069" placeholder="Contoh: One Piece"
+            value="<?= htmlspecialchars($judul069, ENT_QUOTES, 'UTF-8') ?>" required>
+
+        <label for="genre069">Genre anime</label>
+        <input type="text" id="genre069" name="genre069" placeholder="Contoh: Action, Comedy"
+            value="<?= htmlspecialchars($genre069, ENT_QUOTES, 'UTF-8') ?>" required>
 
 
-<div class="containerprofile069">
-    <section class="panelmahasiswa069" aria-labelledby="judulprofil069">
-        <div class="headerprofil069">
-            <img class="avatar069" src="src/assets/069.webp" alt="Foto profil 069">
-            <div>
-                <h2 id="judulprofil069">Profil 2514010069</h2>
-                <p>Lengkapi profil dan anime favoritmu.</p>
-            </div>
+        <fieldset>
+            <legend>Status tontonan</legend>
+            <label><input type="radio" name="status069" value="Sudah tamat" checked> Sudah tamat</label>
+            <label><input type="radio" name="status069" value="Sedang ditonton"> Sedang ditonton</label>
+        </fieldset>
+
+        <label for="alasan069">Alasan merekomendasikan</label>
+        <textarea id="alasan069" name="alasan069" rows="4" placeholder="Kenapa anime ini layak ditonton?" required></textarea>
+
+        <button type="submit" name="simpan069" value="1">Simpan Rekomendasi</button>
+    </form>
+
+    <?php if ($pesan069 !== ''): ?>
+        <div class="hasilmahasiswa069">
+            <h3><?= htmlspecialchars($pesan069, ENT_QUOTES, 'UTF-8') ?></h3>
+            <?php if ($nama069 !== '' && $judul069 !== '' && $genre069 !== ''): ?>
+                <p><strong>Nama:</strong> <?= htmlspecialchars($nama069, ENT_QUOTES, 'UTF-8') ?></p>
+                <p><strong>Anime:</strong> <?= htmlspecialchars($judul069, ENT_QUOTES, 'UTF-8') ?></p>
+                <p><strong>Genre:</strong> <?= htmlspecialchars($genre069, ENT_QUOTES, 'UTF-8') ?></p>
+                <p><strong>Status:</strong> <?= htmlspecialchars($status069, ENT_QUOTES, 'UTF-8') ?></p>
+                <p><strong>Alasan:</strong> <?= htmlspecialchars($alasan069, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
         </div>
-
-        <form id="formprofile069" class="formprofile069">
-            <label for="nama069">Nama</label>
-            <input id="nama069" name="nama069" type="text" placeholder="Masukkan nama" required>
-
-            <label for="bio069">Bio</label>
-            <textarea id="bio069" name="bio069" rows="3" placeholder="Ceritakan tentang dirimu" required></textarea>
-
-            <label for="kelamin069">Kelamin</label>
-            <select id="kelamin069" name="kelamin069" required>
-                <option value="">Pilih kelamin</option>
-                <option value="LakiLaki">LakiLaki</option>
-                <option value="Perempuan">Perempuan</option>
-                <option value="Misterius">Misterius</option>
-            </select>
-
-            <label for="nickname069">Nickname</label>
-            <input id="nickname069" name="nickname069" type="text" placeholder="Masukkan nickname" required>
-
-            <label for="anime069">Anime kesukaan</label>
-            <input id="anime069" name="anime069" type="text" placeholder="Masukkan anime kesukaan" required>
-
-            <button class="submit069" type="submit">Kirim Profil</button>
-            <a class="discord069" href="https://discord.gg/kuUaBDSG6u" target="_blank" rel="noopener noreferrer">
-                Masuk ke Server Discord
-            </a>
-        </form>
-    </section>
-
-    <section class="outputpanel069" aria-labelledby="juduloutput069">
-        <h2 id="juduloutput069">Hasil Profil</h2>
-        <div id="output2514010069" aria-live="polite"></div>
-        <button class="clear069" type="button">Hapus Hasil</button>
-        <button class="closeprofile069" type="button">Tutup Profil</button>
-    </section>
+    <?php endif; ?>
 </div>
+
+<div id="output069"></div>
+<button type="button" id="hapus069" name="hapus069">Hapus hasil</button>
+
+<style>
+    .sukses069 {
+        border: 2px solid green;
+        background: #e8f7e8;
+        color: #000;
+        padding: 10px;
+    }
+
+    .gagal069 {
+        border: 2px solid red;
+        background: #fdeaea;
+        color: #000;
+        padding: 10px;
+    }
+</style>
+
+<script>
+    function hapus069() {
+        $("#output069").empty().removeClass("sukses069 gagal069");
+    }
+
+    $("#nama069").closest("form").submit(function (e) {
+        e.preventDefault(); /* halaman tidak reload */
+        hapus069();
+        $(this).siblings(".hasilmahasiswa069").remove();
+
+        /* ambil bagian hasil saja dari 069.php, data dikirim dengan POST */
+        $("#output069").load("069.php .hasilmahasiswa069", {
+            simpan069: "1",
+            nama069: $("#nama069").val(),
+            judul069: $("#judul069").val(),
+            genre069: $("#genre069").val(),
+            status069: $("input[name='status069']:checked").val(),
+            alasan069: $("#alasan069").val()
+        }, function (responseTxt, statusTxt, xhr) {
+            if (statusTxt == "error") {
+                $(this).addClass("gagal069").text("Error: " + xhr.status + " " + xhr.statusText);
+            } else if ($(this).find("p").length == 0) {
+                $(this).addClass("gagal069");
+            } else {
+                $(this).addClass("sukses069");
+            }
+        });
+    });
+
+    $("#hapus069").click(function () {
+        hapus069();
+        $("#nama069").closest("form")[0].reset();
+    });
+</script>
