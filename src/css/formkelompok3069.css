@@ -8,7 +8,7 @@
     padding: 24px;
     box-sizing: border-box;
 
-    background: red;
+    background: rgb(129, 6, 245);
     border: 1px solid var(--border);
     border-radius: 16px;
 
@@ -113,4 +113,32 @@
         max-width: none;
         margin: 20px auto;
     }
+}
+
+.panelmahasiswa069 input[type="radio"] {
+    width: auto;
+    height: auto;
+    margin-right: 6px;
+}
+
+.panelmahasiswa069 textarea {
+    width: 100%;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    color: var(--text);
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.panelmahasiswa069 #hapus069 {
+    width: 100%;
+    margin-top: 12px;
+    color: rgb(243, 7, 7);
+    background: #fff;
+}
+
+.panelmahasiswa069 {
+    max-height: 90vh;
+    overflow-y: auto;
 }

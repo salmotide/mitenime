@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="src/css/formkelompok3069.css">
+<link rel="stylesheet" href="src/css/formkelompok3069.css?v=<?= time() ?>">
 
 <?php
 
@@ -75,23 +75,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan069'])) {
             <?php endif; ?>
         </div>
     <?php endif; ?>
+
+    <div id="output069"></div>
+    <button type="button" id="hapus069" name="hapus069">Hapus hasil</button>
 </div>
 
-<div id="output069"></div>
-<button type="button" id="hapus069" name="hapus069">Hapus hasil</button>
 
 <style>
+
     .sukses069 {
         border: 2px solid green;
-        background: #e8f7e8;
-        color: #000;
+        background: #00ff00;
         padding: 10px;
     }
 
     .gagal069 {
         border: 2px solid red;
-        background: #fdeaea;
-        color: #000;
+        background: #ff0000;
         padding: 10px;
     }
 </style>
